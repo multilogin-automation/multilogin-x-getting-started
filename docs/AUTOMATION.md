@@ -1,0 +1,154 @@
+# Multilogin Automation Guide
+
+Automate browser profiles with the Multilogin API. Choose the method that matches your skill level.
+
+---
+
+## Core Concepts
+
+| Concept | Description |
+|---------|-------------|
+| **Browser profile** | An isolated browser identity with its own fingerprint, cookies, and proxy |
+| **Agent** | Local service (`127.0.0.1:45001`) that starts and stops profiles |
+| **API token** | Bearer token for authenticating API requests (expires in ~30 minutes) |
+| **Automation token** | Long-lived token with higher rate limits for production workflows |
+| **Remote WebDriver** | Required for Selenium, Playwright, and Puppeteer — local WebDriver is not supported |
+
+---
+
+## API Endpoints
+
+| Service | Base URL |
+|---------|----------|
+| Cloud API | `https://api.multilogin.com` |
+| Local launcher | `https://launcher.mlx.yt:45001/api/v2` or `http://127.0.0.1:45001/api/v2` |
+
+### Authentication
+
+```http
+POST https://api.multilogin.com/user/signin
+Content-Type: application/json
+
+{
+  "email": "your@email.com",
+  "password": "<md5_hash_of_password>"
+}
+```
+
+The response contains a `token` in `data.token`. Pass it as:
+
+```http
+Authorization: Bearer <token>
+```
+
+### Automation token (recommended for production)
+
+```http
+GET https://api.multilogin.com/workspace/automation_token?expiration_period=24h
+Authorization: Bearer <token>
+```
+
+Supported expiration values: `1h`, `3h`, `5h`, `16h`, `24h`, `48h`, `1w`, `2w`, `3w`, `1mo`, `no_exp`.
+
+---
+
+## Postman (No Code)
+
+Best for beginners who want to test API calls visually.
+
+1. Install [Postman](https://www.postman.com/downloads/)
+2. Import the official Multilogin API collection
+3. Sign in via **POST User Sign In** (password must be MD5-hashed)
+4. Save the bearer token to collection variables
+5. Test create / start / stop profile requests
+
+[Official Postman setup guide →](https://multilogin.com/help/en_US/getting-started-with-postman)
+
+---
+
+## CLI (Command Line)
+
+Best for scripting repetitive tasks from the terminal.
+
+- Launch profiles in batch
+- Manage sessions without a GUI
+- Integrate into shell scripts and CI pipelines
+
+[Official CLI guide →](https://multilogin.com/help/en_US/basic-automation-with-cli)
+
+---
+
+## Script Runner
+
+Best for users who want predefined automation without writing full scripts.
+
+Multilogin provides built-in scripts callable through the API. Requires familiarity with available script names but no deep coding knowledge.
+
+[Script runner docs →](https://multilogin.com/help/en_US/script-runner-predefined-scripts)
+
+---
+
+## Browser Frameworks
+
+Best for full browser control and complex workflows.
+
+### Supported frameworks
+
+- **Puppeteer** (Node.js)
+- **Playwright** (Node.js / Python)
+- **Selenium** (multiple languages)
+
+### Typical flow
+
+```
+1. Authenticate  →  get bearer token
+2. Start profile →  GET /profile/f/{folder_id}/p/{profile_id}/start?automation_type=puppeteer
+3. Connect       →  puppeteer.connect({ browserURL: "http://127.0.0.1:{port}" })
+4. Automate      →  navigate, click, scrape, screenshot
+5. Stop profile  →  GET /profile/stop
+```
+
+> Always use the **remote WebDriver** returned by the launcher. Do not attach a local browser instance.
+
+[Official Puppeteer example →](https://multilogin.com/help/puppeteer-automation-example)
+
+---
+
+## HTTP Status Codes
+
+| Code | Meaning | Action |
+|------|---------|--------|
+| 200 | Success | Request completed |
+| 201 | Created | New resource added |
+| 400 | Bad request | Check request body |
+| 401 | Unauthorized | Re-authenticate — token expired |
+| 403 | Forbidden | Check permissions / workspace access |
+| 404 | Not found | Verify profile or folder ID |
+| 500 | Server error | Retry or contact support |
+
+---
+
+## Code Examples in This Repo
+
+| Language | Path | Description |
+|----------|------|-------------|
+| Python | [examples/python/sign_in.py](../examples/python/sign_in.py) | Sign in and retrieve API token |
+| JavaScript | [examples/javascript/puppeteer_launch.js](../examples/javascript/puppeteer_launch.js) | Start profile and connect Puppeteer |
+
+---
+
+## Security Best Practices
+
+- Never commit credentials or tokens to version control
+- Use environment variables for email, password, and tokens
+- Prefer automation tokens with appropriate expiration for production
+- Rotate tokens regularly
+- Restrict API access to team members who need it
+
+---
+
+## Further Reading
+
+- [Automation FAQ (official)](https://multilogin.com/help/en_US/automation-faq)
+- [API beginner's guide (official)](https://multilogin.com/help/en_US/multilogin-x-api-beginners-guide)
+- [Generate automation tokens with Postman](https://multilogin.com/help/en_US/automation-token)
