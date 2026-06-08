@@ -1,84 +1,61 @@
-# Multilogin Use Cases
+# Use Cases — Multilogin X
 
-Real-world scenarios where Multilogin X delivers value.
+Real-world scenarios with **platform guides**, **scripts**, and **MMO patterns**.
 
----
-
-## Multi-Accounting
-
-**Challenge:** Platforms link accounts through browser fingerprints, cookies, and IP addresses — leading to bans.
-
-**Solution:** Each Multilogin profile is a fully isolated browser environment. Platforms see every profile as a unique user on a unique device.
-
-**Best for:** Affiliate marketers, ad account managers, marketplace sellers.
+**Save 50%:** `SAAS50` / `MIN50` at [multilogin.com](https://multilogin.com)
 
 ---
 
-## E-Commerce & Dropshipping
+## By industry
 
-**Challenge:** Running multiple stores or seller accounts on Amazon, eBay, Etsy, Shopify, etc. without cross-contamination.
-
-**Solution:** Dedicated profiles per store with separate fingerprints, cookies, and proxies. Team members get role-based access.
-
-**Best for:** Dropshippers, brand operators, agency teams.
-
----
-
-## Social Media Marketing
-
-**Challenge:** Managing dozens of social accounts for clients or campaigns without triggering platform security.
-
-**Solution:** Scale account operations with stable fingerprints and built-in residential proxies. Automate posting and engagement via Puppeteer or Playwright.
-
-**Best for:** SMM agencies, content creators, growth teams.
+| Use case | Guide | Key scripts |
+|----------|-------|-------------|
+| Amazon seller accounts | [platforms/amazon-seller.md](platforms/amazon-seller.md) | clone_profile, profile_rotation |
+| Facebook / Meta ads | [platforms/facebook-meta.md](platforms/facebook-meta.md) | cookie_backup, account_warmup |
+| TikTok multi-account | [platforms/tiktok.md](platforms/tiktok.md) | profile_factory, parallel_launch |
+| E-commerce / dropshipping | [platforms/ecommerce-dropshipping.md](platforms/ecommerce-dropshipping.md) | create_folder, profile_factory |
+| Affiliate marketing | [platforms/affiliate-marketing.md](platforms/affiliate-marketing.md) | headless_scrape, profile_rotation |
+| Google Ads PPC | [platforms/google-ads.md](platforms/google-ads.md) | playwright_automation |
+| Web scraping | [platforms/web-scraping.md](platforms/web-scraping.md) | selenium_scrape, headless_scrape |
+| Crypto airdrops | [platforms/crypto-airdrop.md](platforms/crypto-airdrop.md) | account_warmup, session_migrate |
+| Creator agencies | [platforms/creator-agency.md](platforms/creator-agency.md) | team workspaces, cookie backup |
 
 ---
 
-## Web Scraping & Data Collection
+## By role
 
-**Challenge:** Target sites block repeated requests from the same fingerprint or IP.
-
-**Solution:** Rotate profiles with unique fingerprints and proxies. Automate data extraction with Python or browser frameworks.
-
-**Best for:** Data analysts, price monitoring, market research.
-
----
-
-## QA & Testing
-
-**Challenge:** Testing web apps from different geographies, devices, and user states.
-
-**Solution:** Launch profiles with specific OS fingerprints, screen resolutions, and proxy locations. Reproduce bugs in isolated sessions.
-
-**Best for:** QA engineers, product teams, localization testing.
+| Role | Start here |
+|------|------------|
+| **Developer** | [FOR-DEVELOPERS.md](FOR-DEVELOPERS.md) |
+| **MMO operator** | [MMO-PLAYBOOK.md](MMO-PLAYBOOK.md) |
+| **Agency owner** | [TEAM-WORKSPACES.md](TEAM-WORKSPACES.md) |
+| **No-code user** | [POSTMAN.md](POSTMAN.md) |
 
 ---
 
-## Team Collaboration
+## Core use cases (summary)
 
-**Challenge:** Sharing browser profiles across a team without exposing credentials or losing session state.
+### Multi-accounting
+Manage dozens of platform accounts without fingerprint linking. One profile = one identity.
 
-**Solution:** Multilogin workspaces with role-based permissions (Owner, Admin, Member, etc.). Profiles sync securely in the cloud.
+### E-commerce
+Multiple Shopify, eBay, Etsy stores from one automation stack.
 
-**Best for:** Remote teams, agencies, enterprise operations.
+### Social media marketing
+Scale SMM campaigns — separate fingerprint per client account.
+
+### Web scraping
+Stable antidetect fingerprints + residential proxy for data collection.
+
+### QA & testing
+Test from different geos, devices, and user states in isolated sessions.
+
+### Team collaboration
+Shared workspace, role-based access, no password sharing.
+
+### Automation at scale
+API + batch launch + parallel profiles for high-volume operators.
 
 ---
 
-## Automation at Scale
-
-**Challenge:** Manually launching and managing hundreds of profiles daily.
-
-**Solution:** Multilogin API + CLI + Puppeteer/Playwright/Selenium. Batch start profiles, run scripts, collect results programmatically.
-
-**Best for:** Developers, automation engineers, high-volume operators.
-
----
-
-## Getting Started
-
-1. Pick your use case above
-2. [Subscribe with 50% off](PROMO-CODES.md) using **`SAAS50`** or **`MIN50`**
-3. Follow the [Quick Start guide](QUICK-START.md)
-4. Set up [automation](AUTOMATION.md) when you're ready to scale
-
-**Need scripts?** → [Multilogin Scripts Bot](https://t.me/Multilogin_Scripts_Bot)
+[Keyword index →](KEYWORD-INDEX.md) · [MMO scripts →](../examples/mmo/) · [Telegram bot →](https://t.me/Multilogin_Scripts_Bot)

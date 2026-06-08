@@ -4,10 +4,26 @@
   "private": true,
   "description": "Multilogin X automation examples",
   "scripts": {
-    "puppeteer": "node puppeteer_launch.js"
+    "agent": "node check_agent.js",
+    "workspaces": "node list_workspaces.js",
+    "folders": "node list_folders.js",
+    "stats": "node workspace_stats.js",
+    "search": "node search_profiles.js",
+    "create": "node create_profile.js",
+    "clone": "node clone_profile.js",
+    "quick": "node quick_profile.js",
+    "cookies": "node export_cookies.js",
+    "backup": "node cookie_backup.js",
+    "puppeteer": "node puppeteer_launch.js",
+    "playwright": "node playwright_launch.js",
+    "headless": "node headless_scrape.js",
+    "stop": "node stop_profile.js",
+    "stop-all": "node stop_all.js",
+    "batch": "node batch_start.js"
   },
   "dependencies": {
     "axios": "^1.7.0",
+    "playwright": "^1.40.0",
     "puppeteer-core": "^22.0.0"
   }
 }

@@ -1,0 +1,13 @@
+{
+  "profile_id": "your-profile-uuid",
+  "cookies": [
+    {
+      "domain": ".example.com",
+      "name": "session",
+      "value": "your-session-value",
+      "path": "/",
+      "httpOnly": true,
+      "secure": true
+    }
+  ]
+}

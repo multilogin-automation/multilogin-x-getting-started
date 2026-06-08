@@ -130,10 +130,50 @@ Best for full browser control and complex workflows.
 
 ## Code Examples in This Repo
 
-| Language | Path | Description |
-|----------|------|-------------|
-| Python | [examples/python/sign_in.py](../examples/python/sign_in.py) | Sign in and retrieve API token |
-| JavaScript | [examples/javascript/puppeteer_launch.js](../examples/javascript/puppeteer_launch.js) | Start profile and connect Puppeteer |
+> **Tip:** Use code `SAAS50` or `MIN50` for 50% off at [multilogin.com](https://multilogin.com). More scripts: [Telegram Bot](https://t.me/Multilogin_Scripts_Bot)
+
+### Python (12 scripts)
+
+| Script | Description |
+|--------|-------------|
+| [mlx_client.py](../examples/python/mlx_client.py) | Shared API client |
+| [check_agent.py](../examples/python/check_agent.py) | Agent health check |
+| [sign_in.py](../examples/python/sign_in.py) | Sign in & automation token |
+| [list_folders.py](../examples/python/list_folders.py) | List workspace folders |
+| [search_profiles.py](../examples/python/search_profiles.py) | Search profiles |
+| [create_profile.py](../examples/python/create_profile.py) | Create saved profile |
+| [quick_profile.py](../examples/python/quick_profile.py) | One-time quick profile |
+| [start_stop_profile.py](../examples/python/start_stop_profile.py) | Start and stop |
+| [export_cookies.py](../examples/python/export_cookies.py) | Export cookies |
+| [playwright_automation.py](../examples/python/playwright_automation.py) | Playwright |
+| [selenium_scrape.py](../examples/python/selenium_scrape.py) | Selenium |
+| [batch_launch.py](../examples/python/batch_launch.py) | Batch launcher |
+
+### JavaScript (11 scripts)
+
+| Script | Description |
+|--------|-------------|
+| [mlx_client.js](../examples/javascript/mlx_client.js) | Shared API client |
+| [check_agent.js](../examples/javascript/check_agent.js) | Agent health check |
+| [list_folders.js](../examples/javascript/list_folders.js) | List folders |
+| [search_profiles.js](../examples/javascript/search_profiles.js) | Search profiles |
+| [create_profile.js](../examples/javascript/create_profile.js) | Create profile |
+| [quick_profile.js](../examples/javascript/quick_profile.js) | Quick profile |
+| [export_cookies.js](../examples/javascript/export_cookies.js) | Export cookies |
+| [puppeteer_launch.js](../examples/javascript/puppeteer_launch.js) | Puppeteer |
+| [playwright_launch.js](../examples/javascript/playwright_launch.js) | Playwright |
+| [stop_profile.js](../examples/javascript/stop_profile.js) | Stop profile |
+| [batch_start.js](../examples/javascript/batch_start.js) | Batch launcher |
+
+### Shell
+
+| Script | Description |
+|--------|-------------|
+| [sign_in.sh](../examples/shell/sign_in.sh) | cURL sign-in |
+| [start_profile.sh](../examples/shell/start_profile.sh) | cURL start |
+| [quick_profile.sh](../examples/shell/quick_profile.sh) | cURL quick profile |
+
+See also: [API Cheatsheet](API-CHEATSHEET.md) · [Recipes](RECIPES.md) · [Troubleshooting](TROUBLESHOOTING.md)
 
 ---
 
