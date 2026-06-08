@@ -41,9 +41,9 @@ Apply at checkout on [multilogin.com](https://multilogin.com) · [Scripts & coup
 
 1. **Subscribe** at [multilogin.com](https://multilogin.com) with **`SAAS50`** or **`MIN50`**
 2. **Install Agent** — desktop app, wait for Connected status
-3. **Run first script** — `python examples/workflows/onboarding_check.py`
+3. **Run one-command launcher** — `python scripts/auto_everything.py --mode quick --run`
 
-[Detailed guide →](docs/QUICK-START.md) · [Copy-paste recipes →](docs/RECIPES.md)
+[Detailed guide →](docs/QUICK-START.md) · [Copy-paste recipes →](docs/RECIPES.md) · [Automation launcher →](scripts/README.md)
 
 ---
 
